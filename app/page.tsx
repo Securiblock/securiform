@@ -291,16 +291,16 @@ export default async function Home() {
       <section className="stats" aria-label="Chiffres clés">
         <div className="container stats-grid">
           <div className="reveal">
-            <div className="stat-num" data-count="99.5" data-suffix="%">
+            <div className="stat-num" data-count="93.79" data-suffix="%">
               0%
             </div>
-            <div className="stat-label">Taux de réussite global</div>
+            <div className="stat-label">Appréciation globale de la qualité de la formation par les stagiaires</div>
           </div>
           <div className="reveal">
-            <div className="stat-num" data-count="93.5" data-suffix="%">
+            <div className="stat-num" data-count="100" data-suffix="%">
               0%
             </div>
-            <div className="stat-label">Taux de satisfaction</div>
+            <div className="stat-label">conseilleraient SECURIFORM</div>
           </div>
           <div className="reveal">
             <div className="stat-num" data-count="60" data-suffix="min">

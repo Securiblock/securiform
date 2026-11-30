@@ -78,16 +78,16 @@ export default function Page() {
     <section className="stats" aria-label="Enquête de satisfaction 2026 en chiffres">
       <div className="container stats-grid">
         <div className="reveal">
-          <div className="stat-num" data-count="84" data-suffix="%">0%</div>
-          <div className="stat-label">recommanderaient « certainement » SECURIFORM</div>
+          <div className="stat-num" data-count="100" data-suffix="%">0%</div>
+          <div className="stat-label">des clients sont satisfaits ou très satisfaits de la rapidité de la réponse à leurs demande</div>
+        </div>
+        <div className="reveal">
+          <div className="stat-num" data-count="93.79" data-suffix="%">0%</div>
+          <div className="stat-label">Appréciation globale de la qualité de la formation par les stagiaires</div>
         </div>
         <div className="reveal">
           <div className="stat-num" data-count="100" data-suffix="%">0%</div>
-          <div className="stat-label">de stagiaires satisfaits de leur formation</div>
-        </div>
-        <div className="reveal">
-          <div className="stat-num" data-count="100" data-suffix="%">0%</div>
-          <div className="stat-label">satisfaits de la prise en compte de leur demande</div>
+          <div className="stat-label">conseilleraient SECURIFORM</div>
         </div>
       </div>
     </section>
