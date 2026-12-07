@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { TopicTone } from "@/lib/blog/types";
 import type { Category } from "@/lib/blog/categories";
+import { CHEMIN_ADMIN } from "@/lib/admin";
 import { Button, PageHeader } from "../ui";
 
 const TONES: TopicTone[] = ["professionnel", "décontracté", "technique", "pédagogique"];
@@ -47,7 +48,7 @@ export default function NewTopicPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Erreur lors de la création.");
-      router.push(`/admin/blog/${data.id}`);
+      router.push(`${CHEMIN_ADMIN}/blog/${data.id}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erreur inconnue.");
       setSubmitting(false);
@@ -56,7 +57,7 @@ export default function NewTopicPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <PageHeader back={{ href: "/admin/blog", label: "Retour à la liste" }} title="Nouveau sujet" />
+      <PageHeader back={{ href: `${CHEMIN_ADMIN}/blog`, label: "Retour à la liste" }} title="Nouveau sujet" />
 
       <form
         onSubmit={handleSubmit}

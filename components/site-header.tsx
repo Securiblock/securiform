@@ -8,6 +8,7 @@ import BarreActionsMobile from "./barre-actions-mobile";
 import MegaMenu from "./mega-menu";
 import PhoneIcon from "./phone-icon";
 import RechercheSite from "./recherche-site";
+import { useEspaceAdmin } from "@/lib/espace-admin";
 import { isNavItemActive, megaMenus, navItems } from "@/lib/nav";
 
 export default function SiteHeader() {
@@ -17,8 +18,9 @@ export default function SiteHeader() {
   const definirMega = (href: string, ouvert: boolean) =>
     setMegaOuvert((actuel) => (ouvert ? href : actuel === href ? null : actuel));
   const pathname = usePathname();
+  const espaceAdmin = useEspaceAdmin();
 
-  if (pathname?.startsWith("/admin")) return null;
+  if (espaceAdmin) return null;
 
   return (
     <>

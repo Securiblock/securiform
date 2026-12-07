@@ -56,7 +56,7 @@ function markKeyTakeawaysHeading(html: string): string {
 // in an environment with no DATABASE_URL (CI, a fresh checkout) or a
 // momentarily unreachable database, that would otherwise fail the entire
 // build over a promotional block. Degrade to an empty list instead; /blog
-// and /admin/blog are force-dynamic and always show the real, live list.
+// and the admin blog dashboard are force-dynamic and always show the real, live list.
 export async function getPublishedArticles(): Promise<ArticleSummary[]> {
   try {
     const rows = (await sql`

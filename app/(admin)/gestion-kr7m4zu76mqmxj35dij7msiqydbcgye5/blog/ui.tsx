@@ -333,7 +333,7 @@ function ToastProvider({ children }: { children: ReactNode }) {
   );
 }
 
-// --- Combined provider, mounted once in app/admin/layout.tsx -----------------
+// --- Combined provider, mounted once in the admin layout.tsx --------------------
 
 export function AdminProviders({ children }: { children: ReactNode }) {
   return (

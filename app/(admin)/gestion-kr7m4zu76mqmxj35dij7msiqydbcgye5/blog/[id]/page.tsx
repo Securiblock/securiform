@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getTopic } from "@/lib/blog/topics";
+import { CHEMIN_ADMIN } from "@/lib/admin";
 import { ExternalLinkIcon } from "../icons";
 import StatusBadge from "../status-badge";
 import { Card, PageHeader } from "../ui";
@@ -15,7 +16,7 @@ export default async function TopicDetailPage({ params }: Params) {
   return (
     <div className="mx-auto max-w-2xl">
       <PageHeader
-        back={{ href: "/admin/blog", label: "Retour à la liste" }}
+        back={{ href: `${CHEMIN_ADMIN}/blog`, label: "Retour à la liste" }}
         title={topic.title}
         subtitle={
           topic.status === "published" && topic.slug ? (

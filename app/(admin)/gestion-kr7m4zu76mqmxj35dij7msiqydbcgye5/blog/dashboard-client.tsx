@@ -20,6 +20,7 @@ import {
   TrashIcon,
   XIcon,
 } from "./icons";
+import { CHEMIN_ADMIN } from "@/lib/admin";
 import StatusBadge from "./status-badge";
 import { Button, ButtonLink, Card, Modal, PageHeader, StatChip, useConfirm, useToast } from "./ui";
 
@@ -401,9 +402,9 @@ export default function BlogDashboard({
 
   async function openifgenerated(topic: Topic) {
     if (topic.status === "generated" || topic.status === "published") {
-      router.push(`/admin/blog/${topic.id}/edit`);
+      router.push(`${CHEMIN_ADMIN}/blog/${topic.id}/edit`);
     } else {
-      router.push(`/admin/blog/${topic.id}`);
+      router.push(`${CHEMIN_ADMIN}/blog/${topic.id}`);
     }
   }
 
@@ -426,7 +427,7 @@ export default function BlogDashboard({
             <Button variant="secondary" onClick={() => setQuickAddOpen(true)}>
               <ListPlusIcon className="h-4 w-4" /> Ajout rapide
             </Button>
-            <ButtonLink href="/admin/blog/new">
+            <ButtonLink href={`${CHEMIN_ADMIN}/blog/new`}>
               <PlusIcon className="h-4 w-4" /> Nouveau sujet
             </ButtonLink>
           </>

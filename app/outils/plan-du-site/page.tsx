@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { menuFormations, menuVgp } from "@/lib/nav";
+import { REGIONS } from "@/data/zones-intervention";
+import { CHEMIN_ZONES, aUnePage, cheminRegion, cheminVille, villesDe } from "@/lib/zones-intervention";
 
 export const metadata: Metadata = {
   title: "Plan du site - SECURIFORM",
@@ -32,6 +34,13 @@ const VGP: Bloc[] = [
     liens,
   })),
 ];
+
+// Une région par bloc, avec ses villes qui ont leur propre page.
+const ZONES: Bloc[] = REGIONS.map((r) => ({
+  titre: r.nom,
+  href: cheminRegion(r),
+  liens: villesDe(r.slug).filter(aUnePage).map((v) => ({ label: v.nom, href: cheminVille(v) })),
+}));
 
 const AUTRES: Bloc[] = [
   {
@@ -132,6 +141,19 @@ export default function Page() {
             <hr className="trait" />
           </div>
           <Grille blocs={AUTRES} />
+        </div>
+      </section>
+
+      <section className="section section-alt" aria-labelledby="titre-zones">
+        <div className="container">
+          <div className="section-head reveal">
+            <span className="surtitre">Près de chez vous</span>
+            <h2 id="titre-zones">
+              <Link href={CHEMIN_ZONES}>Zones d&apos;intervention</Link>
+            </h2>
+            <hr className="trait" />
+          </div>
+          <Grille blocs={ZONES} />
         </div>
       </section>
 

@@ -1,3 +1,5 @@
+import { CHEMIN_ZONES, CHEMINS_REGIONS_ET_VILLES } from "@/lib/zones-intervention";
+
 // Every public page of the site, shared by the sitemap and the chatbot's
 // knowledge base so a new page only needs to be listed once.
 export const hubs: { path: string; priority: number }[] = [
@@ -13,6 +15,7 @@ export const hubs: { path: string; priority: number }[] = [
   { path: "/formations-specifiques", priority: 0.8 },
   { path: "/gestes-postures", priority: 0.8 },
   { path: "/outils", priority: 0.8 },
+  { path: CHEMIN_ZONES, priority: 0.8 },
 ];
 
 export const pages: string[] = [
@@ -59,6 +62,8 @@ export const pages: string[] = [
   "/outils/calculateur-recyclage",
   "/outils/plan-du-site",
   "/outils/quelle-formation",
+  // Régions et villes des zones d'intervention (data/zones-intervention.ts).
+  ...CHEMINS_REGIONS_ET_VILLES,
 ];
 
 export const legal: string[] = [

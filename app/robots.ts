@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/merci", "/admin"],
+      disallow: ["/merci"],
     },
     sitemap: "https://securiform.fr/sitemap.xml",
   };

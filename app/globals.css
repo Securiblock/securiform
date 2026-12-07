@@ -757,6 +757,94 @@ h3{font-size:26px}
   .carte-eleve{transition:none}
 }
 
+/* ===================== PAGES ZONES D'INTERVENTION ===================== */
+/* Carte zoomée (components/carte-zones.tsx). --u = unités de la carte par pixel à l'écran
+   (pour une carte de 700 px de large) : tailles de texte et de traits constantes quel que soit le zoom. */
+.carte-nord{width:100%;height:auto;max-height:640px;display:block;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.carte-nord path,.carte-nord circle{vector-effect:non-scaling-stroke}
+.cn-dep{fill:#fff;stroke:#D6D6DB;stroke-width:1;stroke-linejoin:round}
+.cn-dep.cn-couvert{fill:var(--rouge);stroke:#fff;stroke-width:1.2;transition:fill .2s ease}
+.cn-region.is-attenue .cn-couvert{fill:#EDB4B4}
+.cn-region:hover .cn-couvert{fill:var(--rouge-fonce)}
+.cn-region:focus{outline:none}
+.cn-region:focus-visible .cn-couvert{fill:var(--rouge-fonce);stroke:var(--noir);stroke-width:2}
+.cn-region.is-active:hover .cn-couvert{fill:var(--rouge)}
+.cn-contours{pointer-events:none}
+.cn-contours path{fill:none;stroke:#9A9AA0;stroke-width:1.4;stroke-linejoin:round}
+.cn-ville circle{fill:#fff;stroke:var(--noir);stroke-width:1.5;transition:fill .2s ease}
+.cn-ville text{
+  font-family:var(--titre);font-weight:700;font-size:calc(14px * var(--u));fill:#fff;
+  paint-order:stroke;stroke:var(--noir);stroke-width:calc(3.2px * var(--u));stroke-linejoin:round;
+  transition:fill .2s ease;
+}
+.cn-ville:focus{outline:none}
+.cn-ville:hover circle,.cn-ville:focus-visible circle{fill:var(--rouge)}
+.cn-ville:hover text,.cn-ville:focus-visible text{fill:#FFD0D0}
+.carte-zone-grande{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}
+.zone-reperes{display:grid;gap:.7rem;font-size:17px}
+.zone-reperes strong{color:var(--noir)}
+.zone-presentation h2{margin-bottom:1rem}
+.zone-presentation p{color:var(--gris);margin-bottom:1rem;font-size:18px}
+.zone-presentation .carte-legende{margin-top:1.4rem}
+
+/* Page générale : départements et villes de chaque région */
+.zone-departements{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
+.zone-departement{background:#fff;border:1px solid #ECECEF;border-radius:12px;padding:1.4rem 1.5rem;box-shadow:0 4px 14px rgba(28,28,30,.05)}
+.section-alt .zone-departement{border-color:#fff}
+.zone-departement h3{font-size:20px;margin-bottom:.8rem;color:var(--rouge)}
+.zone-villes{display:flex;flex-wrap:wrap;gap:.5rem}
+.zone-villes a{
+  display:inline-block;font-size:16px;font-weight:600;padding:.3rem .8rem;border-radius:999px;
+  background:var(--rouge-pale);color:var(--noir);transition:var(--transition);
+}
+.zone-villes a:hover{background:var(--rouge);color:#fff}
+.zone-suite{text-align:center;margin-top:2.4rem}
+
+/* Page de région : un bloc par département, une carte par ville */
+.departement-bloc{scroll-margin-top:100px}
+.departement-bloc + .departement-bloc{margin-top:3.6rem}
+.departement-bloc h2{font-size:32px;margin-bottom:1.4rem;display:flex;align-items:center;gap:.8rem}
+.departement-code{
+  font-size:18px;background:var(--rouge);color:#fff;border-radius:999px;padding:.15rem .7rem;letter-spacing:.04em;
+}
+.villes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.ville-card{
+  background:#fff;border:1px solid #ECECEF;border-radius:12px;padding:1.6rem 1.5rem;
+  box-shadow:0 4px 14px rgba(28,28,30,.05);display:flex;flex-direction:column;gap:.7rem;
+  scroll-margin-top:100px;border-top:4px solid var(--rouge);
+}
+.ville-card:target{box-shadow:0 0 0 3px var(--rouge),var(--ombre)}
+.ville-card h3{font-size:22px;text-transform:none}
+.ville-card p{font-size:16px;color:var(--gris);flex-grow:1}
+.ville-card .lien{
+  font-family:var(--titre);font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--rouge);display:inline-flex;align-items:center;gap:.4rem;
+}
+.ville-card .lien::after{content:"→";transition:var(--transition)}
+.ville-card .lien:hover::after{transform:translateX(5px)}
+.autres-communes{font-size:16px;color:var(--gris);margin-top:1.2rem}
+.autres-communes strong{color:var(--noir)}
+
+/* Page de ville : autres villes de la région */
+.zone-voisines{max-width:820px;margin:0 auto;text-align:center}
+.zone-voisines h3{font-size:22px;margin-bottom:1rem}
+.zone-voisines .zone-villes{justify-content:center}
+.zone-voisines p{margin-top:1.2rem}
+.zone-voisines p a{color:var(--rouge);font-weight:600}
+
+@media (max-width:1024px){
+  .villes-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .carte-zone-grande{grid-template-columns:1fr}
+  /* Sur mobile, la carte est 2 fois plus petite : noms plus gros et seulement ceux des villes principales. */
+  .cn-ville text{font-size:calc(26px * var(--u));stroke-width:calc(5.5px * var(--u))}
+  .cn-ville:not(.is-principale) text{display:none}
+  .cn-ville circle{r:calc(8px * var(--u))}
+  .villes-grid{grid-template-columns:1fr}
+  .departement-bloc h2{font-size:26px}
+}
+
 /* ===================== CALCULATEUR DE RECYCLAGE ===================== */
 .recyclage-section{background:var(--rouge-pale)}
 .recyclage-carte{

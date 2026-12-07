@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEspaceAdmin } from "@/lib/espace-admin";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -118,7 +118,7 @@ function SendIcon() {
 }
 
 export default function ChatWidget() {
-  const pathname = usePathname();
+  const espaceAdmin = useEspaceAdmin();
   const [open, setOpen] = useState(false);
   // The panel starts closed, so restoring the saved conversation straight
   // into the initial state cannot cause a hydration mismatch.
@@ -145,7 +145,7 @@ export default function ChatWidget() {
     if (open) inputRef.current?.focus();
   }, [open]);
 
-  if (pathname?.startsWith("/admin")) return null;
+  if (espaceAdmin) return null;
 
   function close() {
     setOpen(false);
