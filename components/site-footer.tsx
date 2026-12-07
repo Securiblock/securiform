@@ -92,6 +92,9 @@ export default function SiteFooter() {
               <Link href="/vgp">Vérifications Générales Périodiques</Link>
             </li>
             <li>
+              <Link href="/zones-intervention">Zones d&apos;intervention</Link>
+            </li>
+            <li>
               <Link href="/statistiques">Rapports d&apos;activité</Link>
             </li>
             <li>

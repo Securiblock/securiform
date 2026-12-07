@@ -335,6 +335,7 @@ export default function Page() {
             <summary>Quelle est la zone géographique d'intervention de SECURIFORM&nbsp;?</summary>
             <p>Nos formateurs se déplacent sur toute la moitié nord de la France, directement sur vos sites&nbsp;: dans tous les Hauts-de-France (59, 62, 02, 60, 80), dans toute l'Île-de-France, dans la Marne, les Ardennes et l'Aube (51, 08, 10) ainsi que dans l'Eure et la Seine-Maritime (27, 76).</p>
             <CarteInterventions />
+            <p><Link href="/zones-intervention">Voir le détail de nos zones d&apos;intervention, région par région</Link></p>
           </details>
 
           <details className="faq-item">

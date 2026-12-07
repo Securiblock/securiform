@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import HeroSlider, { type Slide } from "@/components/hero-slider";
 import { getPublishedArticles } from "@/lib/blog/content";
+import { ZONE_DESSERVIE } from "@/lib/zones-intervention";
 
 function formatArticleDate(date: string): string {
   if (!date) return "";
@@ -51,7 +52,7 @@ const jsonLd = {
       description:
         "Organisme de formation à la sécurité au travail intervenant sur toute la moitié nord de la France : habilitation électrique, conduite en sécurité et CACES®, secourisme SST, incendie et évacuation, travaux en hauteur, Vérifications Générales Périodiques (VGP).",
       telephone: "+33320673490",
-      areaServed: "FR",
+      areaServed: ZONE_DESSERVIE,
       hasCredential: "Certification Qualiopi",
     },
     {
@@ -77,7 +78,7 @@ const jsonLd = {
       name: "Vérifications Générales Périodiques (VGP)",
       serviceType: "Vérification Générale Périodique d'équipements de travail",
       provider: { "@id": "https://securiform.fr/#organization" },
-      areaServed: "FR",
+      areaServed: { "@type": "State", name: "Hauts-de-France" },
       url: "https://securiform.fr/vgp",
       description:
         "VGP des chariots élévateurs, nacelles élévatrices, grues auxiliaires, pelleteuses, ponts roulants, chargeuses, compacteurs, hayons élévateurs et accessoires de levage.",
