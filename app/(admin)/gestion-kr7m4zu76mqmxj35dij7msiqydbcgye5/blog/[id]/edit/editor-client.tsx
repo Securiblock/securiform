@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import type { Category } from "@/lib/blog/categories";
 import type { Article, Topic, TopicTone } from "@/lib/blog/types";
+import { CHEMIN_ADMIN } from "@/lib/admin";
 import { ExternalLinkIcon, LightbulbIcon, RefreshIcon, RocketIcon, SaveIcon, SearchIcon } from "../../icons";
 import { Button, ButtonLink, Card, Modal, PageHeader, useConfirm, useToast } from "../../ui";
 
@@ -219,7 +220,7 @@ export default function ArticleEditor({ topic, article }: Props) {
   return (
     <div>
       <PageHeader
-        back={{ href: "/admin/blog", label: "Retour à la liste" }}
+        back={{ href: `${CHEMIN_ADMIN}/blog`, label: "Retour à la liste" }}
         title={
           <span className="flex flex-wrap items-center gap-3">
             Modifier l&apos;article

@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CONSENT_REOPEN_EVENT, readConsent, writeConsent } from "@/lib/consent";
+import { useEspaceAdmin } from "@/lib/espace-admin";
 
 export default function CookieConsent() {
-  const pathname = usePathname();
+  const espaceAdmin = useEspaceAdmin();
   const [open, setOpen] = useState(false);
   const [customizing, setCustomizing] = useState(false);
   const [thirdParty, setThirdParty] = useState(false);
@@ -35,7 +35,7 @@ export default function CookieConsent() {
     if (open) panelRef.current?.focus();
   }, [open]);
 
-  if (pathname?.startsWith("/admin")) return null;
+  if (espaceAdmin) return null;
   if (!open) return null;
 
   function acceptAll() {

@@ -8,6 +8,7 @@ import { computeCategoryStats, pickNextTopic } from "./category-stats";
 import { generateArticle } from "./gemini";
 import { getTopics, updateTopic } from "./topics";
 import type { Article } from "./types";
+import { CHEMIN_ADMIN } from "../admin";
 import { getSettingList } from "../settings";
 
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
@@ -82,7 +83,7 @@ export async function sendEmptyQueueEmail(): Promise<boolean> {
     return false;
   }
 
-  const queueUrl = `${SITE_URL}/admin/blog`;
+  const queueUrl = `${SITE_URL}${CHEMIN_ADMIN}/blog`;
 
   const html = `<!doctype html>
 <html lang="fr"><body style="margin:0;background:#F5F5F7;font-family:Arial,Helvetica,sans-serif;color:#1C1C1E">
@@ -120,7 +121,7 @@ async function sendReviewEmail(topicId: string, article: Article): Promise<boole
     return false;
   }
 
-  const editUrl = `${SITE_URL}/admin/blog/${topicId}/edit`;
+  const editUrl = `${SITE_URL}${CHEMIN_ADMIN}/blog/${topicId}/edit`;
   const contentHtml = DOMPurify.sanitize(marked.parse(article.content, { async: false }) as string);
 
   const html = `<!doctype html>

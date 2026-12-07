@@ -4,7 +4,7 @@ import { getAllSettings, isValidEmailList, setSetting, type SettingKey } from "@
 const VALID_KEYS: SettingKey[] = ["login_alert_email", "contact_email_to", "blog_notify_email"];
 
 // Protected by proxy.ts (matcher includes /api/admin/:path*) — same Basic
-// Auth gate as the rest of /admin.
+// Auth gate as the rest of the admin.
 export async function GET() {
   const settings = await getAllSettings();
   return NextResponse.json(settings);

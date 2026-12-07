@@ -11,7 +11,7 @@ function formatArticleDate(date: string): string {
   return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 }
 
-// Deliberately NOT forced dynamic, unlike /blog and /admin/blog: the
+// Deliberately NOT forced dynamic, unlike /blog and the admin blog dashboard: the
 // homepage is the highest-traffic page on the site and stays statically
 // prerendered like the rest of it. The "derniers articles" teaser below is
 // a promo block, not the canonical article list, so picking up new posts

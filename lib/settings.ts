@@ -2,7 +2,7 @@ import { sql } from "./blog/db";
 import { SETTING_LABELS, type SettingKey } from "./settings-shared";
 
 // Admin-editable recipient addresses, stored in the `settings` table (see
-// the "Paramètres" modal on /admin/blog). Each key falls back to the
+// the "Paramètres" modal of the admin blog dashboard). Each key falls back to the
 // matching env var, then to a hardcoded default, so nothing breaks before
 // an admin ever opens the settings page or if the DB is briefly unreachable.
 // A setting's value can hold several addresses, comma-separated (e.g. for

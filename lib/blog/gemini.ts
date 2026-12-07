@@ -1,9 +1,6 @@
+import { appelerGemini } from "@/lib/gemini";
 import { FORBIDDEN_TOPIC_MESSAGE, mentionsForbiddenTopic } from "./forbidden";
 import type { Topic } from "./types";
-
-// If Google has retired this model by the time you read this, swap it here
-// (or set GEMINI_MODEL in .env.local) — see https://ai.google.dev/gemini-api/docs/models
-export const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
 
 export type GeneratedArticle = {
   title: string;
@@ -91,44 +88,18 @@ function extractJson(text: string): string {
   return (fenced ? fenced[1] : text).trim();
 }
 
-async function callGemini(prompt: string, maxOutputTokens = 4096): Promise<string> {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    throw new Error(
-      "GEMINI_API_KEY manquante. Ajoutez-la dans .env.local (voir GEMINI_API_KEY dans le fichier)."
-    );
-  }
-
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`,
+// Quand le modèle principal est surchargé, lib/gemini.ts passe aux modèles de
+// secours pendant 2 minutes au plus. Certains « réfléchissent » avant de répondre
+// et cette réflexion compte dans maxOutputTokens : les plafonds ci-dessous lui
+// laissent de la place (seuls les mots réellement produits sont facturés).
+async function callGemini(prompt: string, maxOutputTokens = 8192): Promise<string> {
+  return appelerGemini(
     {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.7,
-          maxOutputTokens,
-        },
-      }),
-    }
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.7, maxOutputTokens },
+    },
+    { delaiTotalMs: 120_000, delaiEssaiMs: 90_000 }
   );
-
-  if (!response.ok) {
-    const errorBody = await response.text().catch(() => "");
-    throw new Error(
-      `Échec de l'appel à Gemini (${response.status}). ${errorBody.slice(0, 300)}`
-    );
-  }
-
-  const data = await response.json();
-  const text: string | undefined = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!text) {
-    throw new Error(
-      "Réponse Gemini vide ou inattendue. La demande a peut-être été bloquée (filtre de sécurité) : réessayez avec une description différente."
-    );
-  }
-  return text;
 }
 
 export async function generateArticle(
@@ -211,7 +182,7 @@ Propose 3 idées d'images à la une pour illustrer cet article. Chaque idée doi
 }
 
 export async function suggestImageIdeas(title: string, content: string): Promise<string[]> {
-  const text = await callGemini(buildImageIdeasPrompt(title, content), 1024);
+  const text = await callGemini(buildImageIdeasPrompt(title, content), 2048);
 
   let parsed: unknown;
   try {
@@ -313,7 +284,7 @@ export async function suggestTopics(
 ): Promise<TopicSuggestion[]> {
   const text = await callGemini(
     buildTopicSuggestionsPrompt(existingTitles, count, brief, categories),
-    2048
+    4096
   );
   const names = categories.available.map((c) => c.name);
   // Gemini peut inventer un nom ou changer la casse : on ne garde que les

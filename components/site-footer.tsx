@@ -2,15 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { reopenConsentBanner } from "@/lib/consent";
+import { useEspaceAdmin } from "@/lib/espace-admin";
 import PhoneIcon from "./phone-icon";
 
 export default function SiteFooter() {
   const year = new Date().getFullYear();
-  const pathname = usePathname();
+  const espaceAdmin = useEspaceAdmin();
 
-  if (pathname?.startsWith("/admin")) return null;
+  if (espaceAdmin) return null;
 
   return (
     <footer className="footer">

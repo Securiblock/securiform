@@ -3,13 +3,15 @@ import { NextResponse } from "next/server";
 import type { NextFetchEvent, NextRequest } from "next/server";
 import { getSettingList } from "@/lib/settings";
 
-// Shared-password gate for the blog admin: /admin/** (the UI) and
+// Shared-password gate for the blog admin: the admin UI (CHEMIN_ADMIN in
+// lib/admin.ts — a matcher only accepts a hard-coded string, so it is repeated
+// below; tests/unit/admin-chemin.test.ts checks they match) and
 // /api/blog/** + /api/admin/** (everything it calls — generation, publish,
 // topic CRUD, settings). /api/cron/** is deliberately excluded: it has its
 // own Bearer-token check for Vercel Cron, which doesn't send Basic Auth
 // credentials.
 export const config = {
-  matcher: ["/admin/:path*", "/api/blog/:path*", "/api/admin/:path*"],
+  matcher: ["/gestion-kr7m4zu76mqmxj35dij7msiqydbcgye5/:path*", "/api/blog/:path*", "/api/admin/:path*"],
 };
 
 const SESSION_COOKIE = "admin_session";
@@ -123,7 +125,7 @@ async function notifyAdminLogin(request: NextRequest): Promise<void> {
         from: `Admin SECURIFORM <${fromEmail}>`,
         to: toEmail,
         subject: "Connexion à l'admin SECURIFORM",
-        text: `Quelqu'un s'est connecté à /admin.\n\nIP : ${ip}\nNavigateur : ${userAgent}\nDate : ${new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" })}`,
+        text: `Quelqu'un s'est connecté à l'admin.\n\nIP : ${ip}\nNavigateur : ${userAgent}\nDate : ${new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" })}`,
       }),
     });
   } catch (err) {

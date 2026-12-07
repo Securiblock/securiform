@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { Topic } from "@/lib/blog/types";
+import { CHEMIN_ADMIN } from "@/lib/admin";
 import { ExternalLinkIcon, SparklesIcon } from "../icons";
 import { Button, ButtonLink, useConfirm, useToast } from "../ui";
 
@@ -62,7 +63,7 @@ export default function GenerateAction({ topic }: { topic: Topic }) {
         <ButtonLink href={`/blog/${topic.slug}`} target="_blank" variant="success">
           <ExternalLinkIcon className="h-4 w-4" /> Voir l&apos;article publié
         </ButtonLink>
-        <ButtonLink href={`/admin/blog/${topic.id}/edit`} variant="secondary">
+        <ButtonLink href={`${CHEMIN_ADMIN}/blog/${topic.id}/edit`} variant="secondary">
           Modifier
         </ButtonLink>
         <Button variant="danger" onClick={handleUnpublish} disabled={unpublishing}>
@@ -74,7 +75,7 @@ export default function GenerateAction({ topic }: { topic: Topic }) {
 
   if (topic.status === "generated" || topic.status === "approved") {
     return (
-      <ButtonLink href={`/admin/blog/${topic.id}/edit`}>Voir / Modifier l&apos;article</ButtonLink>
+      <ButtonLink href={`${CHEMIN_ADMIN}/blog/${topic.id}/edit`}>Voir / Modifier l&apos;article</ButtonLink>
     );
   }
 
