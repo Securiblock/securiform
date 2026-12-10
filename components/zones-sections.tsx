@@ -1,12 +1,45 @@
 import Link from "next/link";
-import type { QuestionReponse } from "@/data/zones-intervention";
+import type { ReactNode } from "react";
+import CarteZones from "@/components/carte-zones";
+import { DEPARTEMENTS, REGIONS, type QuestionReponse } from "@/data/zones-intervention";
 import { menuFormations } from "@/lib/nav";
-import { typo } from "@/lib/zones-intervention";
+import { cheminRegion, typo } from "@/lib/zones-intervention";
 
 // Blocs communs aux pages /zones-intervention (générale, régions, villes).
 
 export function JsonLd({ donnees }: { donnees: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(donnees) }} />;
+}
+
+// Carte générale, avec les régions et les repères à côté. Sur la page des zones
+// et sur l'accueil, qui ajoute ses liens en dessous des repères (children).
+export function CarteGenerale({ children }: { children?: ReactNode }) {
+  return (
+    <div className="carte-zone carte-zone-grande reveal">
+      <CarteZones />
+      <div className="carte-info">
+        <nav className="carte-legende" aria-label="Nos régions d'intervention">
+          {REGIONS.map((r) => (
+            <Link key={r.slug} className="carte-puce" href={cheminRegion(r)}>
+              {r.nom}
+            </Link>
+          ))}
+        </nav>
+        <ul className="zone-reperes">
+          <li>
+            <strong>Formations&nbsp;:</strong> sur vos sites, dans les {DEPARTEMENTS.length} départements de notre zone.
+          </li>
+          <li>
+            <strong>VGP&nbsp;:</strong> principalement dans les Hauts-de-France.
+          </li>
+          <li>
+            <strong>Nos locaux&nbsp;:</strong> Villeneuve-d&apos;Ascq, dans la métropole lilloise.
+          </li>
+        </ul>
+        {children}
+      </div>
+    </div>
+  );
 }
 
 // Les questions deviennent aussi des données structurées FAQPage (components/faq-json-ld.tsx).
