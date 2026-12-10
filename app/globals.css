@@ -10,6 +10,8 @@
   --rouge-fonce:#A81B1B;
   --rouge-pale:#FDEEEE;
   --noir:#1C1C1E;
+  --gris-accueil:#EEEEF1;
+  --gris-moyen:#DEDEE3;
   --gris:#5B5B60;
   --gris-clair:#F5F5F7;
   --blanc:#FFFFFF;
@@ -786,6 +788,19 @@ h3{font-size:26px}
 .zone-presentation h2{margin-bottom:1rem}
 .zone-presentation p{color:var(--gris);margin-bottom:1rem;font-size:18px}
 .zone-presentation .carte-legende{margin-top:1.4rem}
+/* Accueil : liens vers les pages villes et vers la page des zones, sous les repères */
+.carte-villes{margin:1.6rem 0}
+.carte-villes h3{font-size:20px;margin-bottom:.8rem}
+/* Accueil : deux gris pour délimiter les sections sans foncer la page. Gris clair
+   derrière les listes de cartes (formations, blog), gris moyen derrière la carte
+   des zones. */
+.section-alt.fond-gris{background:var(--gris-accueil)}
+.fond-gris-moyen{background:var(--gris-moyen)}
+/* Départements hors zone : couleur du fond, seuls leurs contours restent (sinon la
+   carte recadrée dessine un rectangle blanc aux bords coupés). */
+.fond-gris-moyen .cn-dep:not(.cn-couvert){fill:var(--gris-moyen);stroke:rgba(28,28,30,.18)}
+.fond-gris-moyen .zone-villes a{background:#fff}
+.fond-gris-moyen .zone-villes a:hover{background:var(--rouge);color:#fff}
 
 /* Page générale : départements et villes de chaque région */
 .zone-departements{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}

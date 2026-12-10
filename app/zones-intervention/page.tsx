@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import CarteZones from "@/components/carte-zones";
 import FormulaireDevis from "@/components/formulaire-devis";
-import { BlocContact, JsonLd, SectionFaq, questionCommuneAbsente } from "@/components/zones-sections";
+import { BlocContact, CarteGenerale, JsonLd, SectionFaq, questionCommuneAbsente } from "@/components/zones-sections";
 import { DEPARTEMENTS, REGIONS } from "@/data/zones-intervention";
 import {
   CHEMIN_ZONES,
@@ -116,29 +115,7 @@ export default function Page() {
             <hr className="trait" />
             <p>Cliquez sur une région ou sur une ville pour découvrir nos formations près de chez vous.</p>
           </div>
-          <div className="carte-zone carte-zone-grande reveal">
-            <CarteZones />
-            <div className="carte-info">
-              <nav className="carte-legende" aria-label="Nos régions d'intervention">
-                {REGIONS.map((r) => (
-                  <Link key={r.slug} className="carte-puce" href={cheminRegion(r)}>
-                    {r.nom}
-                  </Link>
-                ))}
-              </nav>
-              <ul className="zone-reperes">
-                <li>
-                  <strong>Formations&nbsp;:</strong> sur vos sites, dans les {DEPARTEMENTS.length} départements de notre zone.
-                </li>
-                <li>
-                  <strong>VGP&nbsp;:</strong> principalement dans les Hauts-de-France.
-                </li>
-                <li>
-                  <strong>Nos locaux&nbsp;:</strong> Villeneuve-d&apos;Ascq, dans la métropole lilloise.
-                </li>
-              </ul>
-            </div>
-          </div>
+          <CarteGenerale />
         </div>
       </section>
 

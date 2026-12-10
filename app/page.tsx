@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import HeroSlider, { type Slide } from "@/components/hero-slider";
+import { CarteGenerale } from "@/components/zones-sections";
+import { DEPARTEMENTS } from "@/data/zones-intervention";
 import { getPublishedArticles } from "@/lib/blog/content";
-import { ZONE_DESSERVIE } from "@/lib/zones-intervention";
+import { CHEMIN_ZONES, ZONE_DESSERVIE, cheminVille, villesAvecPage } from "@/lib/zones-intervention";
 
 function formatArticleDate(date: string): string {
   if (!date) return "";
@@ -371,7 +373,7 @@ export default async function Home() {
       </section>
 
       <section
-        className="section section-alt"
+        className="section section-alt fond-gris"
         id="formations"
         aria-labelledby="titre-formations"
       >
@@ -402,6 +404,36 @@ export default async function Home() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section fond-gris-moyen" aria-labelledby="titre-zones">
+        <div className="container">
+          <div className="section-head reveal">
+            <span className="surtitre">Nos zones d&apos;intervention</span>
+            <h2 id="titre-zones">Toute la moitié nord de la France</h2>
+            <hr className="trait" />
+            <p>
+              Nos formateurs se déplacent directement sur vos sites, dans {DEPARTEMENTS.length} départements des
+              Hauts-de-France, d&apos;Île-de-France, de Normandie et du Grand Est. Cliquez sur une région ou sur une
+              ville pour découvrir nos formations près de chez vous.
+            </p>
+          </div>
+          <CarteGenerale>
+            <div className="carte-villes">
+              <h3>Nos formations près de chez vous</h3>
+              <ul className="zone-villes">
+                {villesAvecPage().map((v) => (
+                  <li key={v.slug}>
+                    <Link href={cheminVille(v)}>{v.nom}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Link className="btn btn-contour" href={CHEMIN_ZONES}>
+              Toutes nos zones d&apos;intervention
+            </Link>
+          </CarteGenerale>
         </div>
       </section>
 
@@ -482,7 +514,7 @@ export default async function Home() {
       </section>
 
       {latestArticles.length > 0 && (
-        <section className="section section-alt" aria-labelledby="titre-blog">
+        <section className="section section-alt fond-gris" aria-labelledby="titre-blog">
           <div className="container">
             <div className="section-head reveal">
               <span className="surtitre">Blog</span>

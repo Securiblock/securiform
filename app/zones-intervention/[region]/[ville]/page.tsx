@@ -181,7 +181,10 @@ export default async function Page({ params }: Props) {
                   <div className="formation-photo">
                     <img src={formation.image} alt={formation.titre} loading="lazy" />
                   </div>
-                  <h3>{formation.titre}</h3>
+                  {/* Espace insécable : « à » ne reste pas seul en fin de ligne. */}
+                  <h3>
+                    {formation.titre} {a.replace(" ", " ")}
+                  </h3>
                   <p>{typo(texte)}</p>
                   <span className="lien">Découvrir</span>
                   <Link className="card-cover" href={href} aria-label={formation.titre} />
