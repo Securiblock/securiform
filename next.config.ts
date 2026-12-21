@@ -20,6 +20,12 @@ const cspHeader = `
   upgrade-insecure-requests;
 `;
 
+// Page /message-noel (app/message-noel) : servie telle quelle, elle charge ses polices
+// (Rajdhani, Quicksand, Caveat) depuis jsDelivr.
+const cspMessageNoel = cspHeader
+  .replace("style-src 'self' 'unsafe-inline';", "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net;")
+  .replace("font-src 'self';", "font-src 'self' https://cdn.jsdelivr.net;");
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Anciennes adresses du site WordPress (pages et PDF) : redirection permanente vers
@@ -135,6 +141,11 @@ const nextConfig: NextConfig = {
             value: "max-age=63072000; includeSubDomains; preload",
           },
         ],
+      },
+      // Placée après la règle générale, elle la remplace pour cette page seulement.
+      {
+        source: "/message-noel",
+        headers: [{ key: "Content-Security-Policy", value: cspMessageNoel.replace(/\s{2,}/g, " ").trim() }],
       },
     ];
   },
