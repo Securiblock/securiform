@@ -1,6 +1,7 @@
 // Espaces clients de la surprise 2026 (page /message-noel) : code à 4 chiffres -> fiche.
-// p = prénom, n = nom, e = société, t = 1 pour tutoyer (0 = vouvoyer).
-// Généré depuis « Clients surprise 2026.xlsx ». Ce fichier n'est lu que par le serveur
+// p = prénom, n = nom, e = société, t = 1 pour tutoyer (0 = vouvoyer),
+// s = 'g' : client de Guillaume, la lettre est signée par Guillaume (sans s : signée par Jérôme).
+// Généré depuis les fichiers clients de Jérôme et de Guillaume. Ce fichier n'est lu que par le serveur
 // (code/route.js) : la liste n'est jamais envoyée au navigateur.
 const CLIENTS = {
   '3004': { p: 'Clément', n: '', e: 'SECURIBLOCK', t: 0 },
@@ -27,7 +28,29 @@ const CLIENTS = {
   '9717': { p: 'Delphine', n: 'Proyart', e: 'Stow', t: 0 },
   '1536': { p: 'Sophie', n: 'Brunet', e: 'Bois Scies Manufactures', t: 0 },
   '9328': { p: 'Marie', n: 'Tchidemian', e: 'Dounor', t: 0 },
-  '8101': { p: 'Agathe', n: 'Leprête', e: 'Gassco', t: 0 }
+  '8101': { p: 'Agathe', n: 'Leprête', e: 'Gassco', t: 0 },
+  '2311': { p: 'Jennifer', n: 'Armati', e: 'Coredux', t: 0, s: 'g' },
+  '9502': { p: 'Eric', n: 'Gilbaut', e: 'Coredux', t: 0, s: 'g' },
+  '3750': { p: 'Céline', n: 'Wiart', e: 'AML', t: 0, s: 'g' },
+  '4858': { p: 'Inès', n: 'Maurice', e: 'AML', t: 0, s: 'g' },
+  '4468': { p: 'Ingrid', n: 'Rohault', e: 'Intersnack', t: 0, s: 'g' },
+  '5379': { p: 'Isabelle', n: 'Fruit', e: 'Intersnack', t: 0, s: 'g' },
+  '6862': { p: 'Audrey', n: 'Roquancourt', e: 'Intersnack', t: 0, s: 'g' },
+  '6572': { p: 'Franck', n: 'Moret', e: 'Barat Sofanor', t: 1, s: 'g' },
+  '2507': { p: 'Nicolas', n: 'Chrétien', e: 'SDEZ', t: 1, s: 'g' },
+  '2723': { p: 'Ségolène', n: 'Delplace', e: 'Novandie', t: 0, s: 'g' },
+  '7880': { p: 'Cyril', n: 'VANWONTERGHEM', e: 'Facam', t: 0, s: 'g' },
+  '1499': { p: 'Sylvain', n: 'Allard', e: 'Odice', t: 1, s: 'g' },
+  '5166': { p: 'Gwenaelle', n: 'GRZEGORCZYK', e: 'Transdev', t: 0, s: 'g' },
+  '6777': { p: 'Mélanie', n: 'Duhamel', e: 'La Charlotte', t: 0, s: 'g' },
+  '6974': { p: 'Grégory', n: 'Boucher', e: 'Caty Peinture', t: 0, s: 'g' },
+  '6321': { p: 'Sabine', n: 'Vitel', e: 'La mairie de Villeneuve-d’Ascq', t: 0, s: 'g' },
+  '5923': { p: 'Maimouna', n: 'Dhebi', e: 'La mairie de Villeneuve-d’Ascq', t: 0, s: 'g' },
+  '9170': { p: 'Nicolas', n: 'Tincq', e: 'Calinauto', t: 0, s: 'g' },
+  '3622': { p: 'Nicolas', n: 'Duchateau', e: 'Cathelain', t: 0, s: 'g' },
+  '4969': { p: 'Anthony', n: 'Nollet', e: 'Ferronnerie Roncquoise', t: 0, s: 'g' },
+  '6347': { p: 'Marine', n: 'Tentillier', e: 'Norfrigo', t: 0, s: 'g' },
+  '2934': { p: 'Alexandra', n: 'Davroux', e: 'Maraichef', t: 0, s: 'g' }
 };
 
 export default CLIENTS;
